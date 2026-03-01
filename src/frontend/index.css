@@ -1,0 +1,273 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Outfit font ─── */
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Bricolage Grotesque – display headings ─── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* ─── Light mode palette ─── */
+    --background: 0.98 0.004 250;
+    --foreground: 0.13 0.03 265;
+
+    --card: 1 0 0;
+    --card-foreground: 0.13 0.03 265;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.13 0.03 265;
+
+    --primary: 0.65 0.17 200;
+    --primary-foreground: 0.99 0 0;
+
+    --secondary: 0.94 0.012 250;
+    --secondary-foreground: 0.2 0.03 265;
+
+    --muted: 0.93 0.012 250;
+    --muted-foreground: 0.5 0.02 265;
+
+    --accent: 0.91 0.02 200;
+    --accent-foreground: 0.15 0.04 265;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0.015 250;
+    --input: 0.88 0.015 250;
+    --ring: 0.65 0.17 200;
+
+    --chart-1: 0.65 0.17 200;
+    --chart-2: 0.6 0.15 165;
+    --chart-3: 0.55 0.18 290;
+    --chart-4: 0.7 0.15 50;
+    --chart-5: 0.63 0.2 25;
+
+    /* sidebar tokens – light */
+    --sidebar: 0.97 0.006 250;
+    --sidebar-foreground: 0.15 0.03 265;
+    --sidebar-primary: 0.65 0.17 200;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.9 0.025 200;
+    --sidebar-accent-foreground: 0.15 0.04 265;
+    --sidebar-border: 0.88 0.015 250;
+    --sidebar-ring: 0.65 0.17 200;
+
+    /* success / warning tokens */
+    --success: 0.62 0.18 155;
+    --warning: 0.72 0.18 75;
+
+    /* ERP gradient colors (used as CSS vars for bg-gradient) */
+    --grad-blue-start: oklch(0.55 0.18 240);
+    --grad-blue-end: oklch(0.45 0.15 260);
+    --grad-teal-start: oklch(0.6 0.17 190);
+    --grad-teal-end: oklch(0.5 0.15 210);
+    --grad-purple-start: oklch(0.55 0.2 295);
+    --grad-purple-end: oklch(0.45 0.18 310);
+    --grad-green-start: oklch(0.62 0.18 155);
+    --grad-green-end: oklch(0.52 0.15 175);
+    --grad-orange-start: oklch(0.72 0.18 50);
+    --grad-orange-end: oklch(0.62 0.2 35);
+  }
+
+  .dark {
+    /* ─── Dark mode palette – deep space navy ─── */
+    --background: 0.14 0.025 265;
+    --foreground: 0.95 0.008 250;
+
+    --card: 0.18 0.03 265;
+    --card-foreground: 0.95 0.008 250;
+
+    --popover: 0.2 0.032 265;
+    --popover-foreground: 0.95 0.008 250;
+
+    --primary: 0.72 0.18 200;
+    --primary-foreground: 0.1 0.02 265;
+
+    --secondary: 0.22 0.035 265;
+    --secondary-foreground: 0.9 0.01 250;
+
+    --muted: 0.22 0.03 265;
+    --muted-foreground: 0.6 0.025 265;
+
+    --accent: 0.26 0.05 200;
+    --accent-foreground: 0.85 0.02 200;
+
+    --destructive: 0.65 0.22 27;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.28 0.03 265;
+    --input: 0.25 0.035 265;
+    --ring: 0.72 0.18 200;
+
+    --chart-1: 0.72 0.18 200;
+    --chart-2: 0.65 0.16 165;
+    --chart-3: 0.6 0.2 295;
+    --chart-4: 0.72 0.16 75;
+    --chart-5: 0.65 0.2 25;
+
+    /* sidebar tokens – dark */
+    --sidebar: 0.11 0.025 265;
+    --sidebar-foreground: 0.9 0.01 250;
+    --sidebar-primary: 0.72 0.18 200;
+    --sidebar-primary-foreground: 0.1 0.02 265;
+    --sidebar-accent: 0.2 0.05 200;
+    --sidebar-accent-foreground: 0.85 0.05 200;
+    --sidebar-border: 0.22 0.03 265;
+    --sidebar-ring: 0.72 0.18 200;
+
+    --success: 0.65 0.18 155;
+    --warning: 0.75 0.18 75;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ─── Custom scrollbar ─── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--border));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--primary));
+}
+
+/* ─── Login / Register animations ─── */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-12px) rotate(1deg); }
+  66%       { transform: translateY(-6px) rotate(-1deg); }
+}
+
+@keyframes floatB {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-18px) rotate(-2deg); }
+}
+
+@keyframes pulseRing {
+  0%   { transform: scale(0.8); opacity: 0.6; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-b {
+  animation: floatB 8s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* ─── Gradient card utilities ─── */
+.grad-blue   { background: linear-gradient(135deg, var(--grad-blue-start), var(--grad-blue-end)); }
+.grad-teal   { background: linear-gradient(135deg, var(--grad-teal-start), var(--grad-teal-end)); }
+.grad-purple { background: linear-gradient(135deg, var(--grad-purple-start), var(--grad-purple-end)); }
+.grad-green  { background: linear-gradient(135deg, var(--grad-green-start), var(--grad-green-end)); }
+.grad-orange { background: linear-gradient(135deg, var(--grad-orange-start), var(--grad-orange-end)); }
+
+/* ─── Sidebar nav link active glow ─── */
+.nav-active-glow {
+  box-shadow: inset 3px 0 0 oklch(var(--primary)), 0 0 12px oklch(var(--primary) / 0.15);
+}
+
+/* ─── Glassmorphism card ─── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ─── Page fade transition ─── */
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-enter {
+  animation: pageFade 0.3s ease forwards;
+}
+
+/* ─── Stat card / module card stagger entrance ─── */
+@keyframes staggerFade {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.stagger-in {
+  animation: staggerFade 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ─── Glass input override for login ─── */
+.glass-input::placeholder {
+  color: oklch(0.6 0.02 265 / 0.5);
+}
+.glass-input:focus {
+  outline: none;
+  border-color: oklch(0.72 0.18 200 / 0.6) !important;
+  box-shadow: 0 0 0 3px oklch(0.72 0.18 200 / 0.12) !important;
+  background: oklch(0.22 0.035 265 / 0.7) !important;
+}
